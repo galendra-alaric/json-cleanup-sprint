@@ -25,5 +25,11 @@ process.stdin.on("end", () => {
 });
 `;
 
+// The gate takes UTF-8 text of 1 to 1000 characters; refuse to ship
+// a program text that would fail it instead of failing silently.
+if (program.length < 1 || program.length > 1000) {
+  throw new Error(`entry text is ${program.length} characters, outside 1..1000`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", program);
